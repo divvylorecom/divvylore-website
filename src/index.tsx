@@ -1,15 +1,12 @@
 import { BrowserRouter } from "react-router-dom";
 import { createRoot } from "react-dom/client";
-import { LazyMotion, domAnimation } from "framer-motion";
 
 import Router from "./router";
 
 const App = () => (
-  <LazyMotion features={domAnimation} strict>
-    <BrowserRouter>
-      <Router />
-    </BrowserRouter>
-  </LazyMotion>
+  <BrowserRouter>
+    <Router />
+  </BrowserRouter>
 );
 
 const rootElement = document.getElementById("root");

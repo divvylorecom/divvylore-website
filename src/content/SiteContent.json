@@ -4,7 +4,7 @@
   "brand": {
     "name": "Divvylore",
     "domain": "divvylore.com",
-    "tagline": "Agentic Chat: AI agents on your website for sales and support, with humans in the loop."
+    "tagline": "AI chat for your website that answers from your own knowledge and hands over to your team when a person is needed."
   },
   "appUrls": {
     "base": "https://app.divvylore.com",
@@ -16,358 +16,324 @@
     "termsAndConditions": "https://blog.divvylore.com/terms-and-conditions",
     "refundPolicy": "https://blog.divvylore.com/refund-policy"
   },
+  "header": {
+    "cta": "Start free trial"
+  },
   "navigation": [
-    {
-      "label": "Product",
-      "href": "#product"
-    },
-    {
-      "label": "Use cases",
-      "href": "#use-cases"
-    },
     {
       "label": "How it works",
       "href": "#how-it-works"
     },
     {
+      "label": "Product",
+      "href": "#product"
+    },
+    {
+      "label": "Your control",
+      "href": "#control"
+    },
+    {
       "label": "Pricing",
       "href": "#pricing"
+    },
+    {
+      "label": "Guides",
+      "href": "https://blog.divvylore.com/blog"
     }
   ],
   "hero": {
-    "titleLine1": "Answer every visitor",
-    "titleLine2": "around the clock",
-    "titleAccent": "with AI chat agents",
-    "description": "Agentic Chat puts AI agents on your website that know who they are talking to, look things up in your own systems, and hand off to your team when it matters. Every conversation visible, controllable, improvable.",
+    "eyebrow": "Agentic Chat by Divvylore",
+    "title": "Website chat that answers properly, and knows when to call you.",
+    "description": "Teach an AI agent your pages, documents and answers. It replies to visitors day and night, asks for contact details when someone wants a follow-up, and passes the conversation to your team, with everything said so far, when a person should take over.",
     "primaryCta": {
-      "label": "Get started for free",
-      "url": "https://app.divvylore.com/register"
+      "label": "Start free trial"
     },
     "secondaryCta": {
-      "label": "See pricing",
+      "label": "See prices",
       "url": "#pricing"
+    },
+    "note": "Free trial, no card needed.",
+    "shot": {
+      "src": "hero-chat",
+      "width": 880,
+      "height": 900,
+      "bar": "Sample site · Harbour Café",
+      "alt": "The Divvylore chat open on a sample café website, booking a table for Saturday and answering about gluten-free cake.",
+      "caption": "The chat on a sample café website. Every screen on this page is from the product, with sample data."
     }
   },
-  "heroVisual": {
-    "nodes": [
+  "facts": [
+    {
+      "title": "One snippet to install",
+      "text": "Paste it into any website, whatever it was built with."
+    },
+    {
+      "title": "Answers from your sources",
+      "text": "Your website, documents and written answers, refreshed on a schedule."
+    },
+    {
+      "title": "A person when it matters",
+      "text": "Live chat, transfers and queues that respect working hours."
+    },
+    {
+      "title": "Nothing is lost",
+      "text": "Every conversation kept and searchable by name, email, phone or words."
+    }
+  ],
+  "steps": {
+    "id": "how-it-works",
+    "eyebrow": "How it works",
+    "title": "What a visitor sees, and what your team sees",
+    "lead": "Three moments from one conversation, shown as they appear in the product.",
+    "items": [
       {
-        "label": "Visitor says hi",
-        "sub": "on yourbrand.com",
-        "x": 24,
-        "y": 20
+        "title": "A visitor asks, the agent answers",
+        "text": "The agent replies in your tone, using only what you taught it. If the visitor wants a quote or a call back, it asks for a name and email in the conversation, not in a pop-up.",
+        "points": [
+          "Opening questions you choose",
+          "Your colours, name, avatar and greeting",
+          "Leads go straight to your CRM"
+        ],
+        "shot": {
+          "src": "agentic-chat-capture-leads",
+          "bar": "Sample site · Harbour Café",
+          "alt": "The chat asking a visitor for their name, email and phone to arrange a follow-up."
+        },
+        "link": {
+          "label": "Read: capture leads without a pop-up",
+          "url": "https://blog.divvylore.com/guides/capture-leads-in-chat"
+        }
       },
       {
-        "label": "Workflow",
-        "sub": "identify + look up",
-        "x": 50,
-        "y": 38,
-        "accent": true
+        "title": "A person takes over, without starting again",
+        "text": "When the visitor asks for a person, or the agent cannot help, the chat moves to your team's inbox with the whole conversation above it. Your colleague answers in the same window the visitor is already using.",
+        "points": [
+          "Transfer to a colleague with a reason",
+          "When you close, the AI takes the visitor back",
+          "A request nobody takes goes to the next person who is free"
+        ],
+        "shot": {
+          "src": "agentic-chat-hand-off-to-a-person-2",
+          "bar": "app.divvylore.com · Live chat",
+          "alt": "The live chat inbox in Divvylore, showing a conversation handed over from the AI agent with the full history."
+        },
+        "link": {
+          "label": "Read: hand-off without making customers repeat themselves",
+          "url": "https://blog.divvylore.com/guides/ai-to-human-hand-off"
+        }
       },
       {
-        "label": "Agent answers",
-        "sub": "with your data",
-        "x": 78,
-        "y": 20
+        "title": "You see how it went",
+        "text": "Analytics show how many conversations came in, how many the AI answered and how many went to a person, and how quickly your team replied. Open any conversation in the history to read every word.",
+        "points": [
+          "Search chat history by name, email, phone or words",
+          "By day, by channel and by person",
+          "Look back 7 days or a whole year"
+        ],
+        "shot": {
+          "src": "agentic-chat-conversation-analytics",
+          "bar": "app.divvylore.com · Analytics",
+          "alt": "Conversation analytics: chats per day, share handled by AI, response times and abandoned chats."
+        }
+      }
+    ]
+  },
+  "tour": {
+    "id": "product",
+    "eyebrow": "Inside the product",
+    "title": "Set it up in an afternoon, then keep improving it",
+    "lead": "These are the screens you work with. Each one links to its guide, so you can check how it works before you sign up.",
+    "items": [
+      {
+        "id": "knowledge",
+        "label": "Teach it your knowledge",
+        "title": "Teach it from what you already have",
+        "text": "Add files, your website or its sitemap, and write answers to the questions you get most. The agent answers from these sources, and re-reads your site on a schedule so answers stay current.",
+        "points": [
+          "PDF, Word, Excel, PowerPoint, Markdown, CSV and more",
+          "Re-read every hour, day, week or month",
+          "Your site's robots.txt rules are always respected"
+        ],
+        "shot": {
+          "src": "every-plan-agent-knowledge",
+          "bar": "app.divvylore.com · Knowledge",
+          "alt": "The knowledge page listing the website, documents and answers an agent is trained on."
+        },
+        "link": {
+          "label": "Guide: train agents on your knowledge",
+          "url": "https://blog.divvylore.com/features/every-plan/agent-knowledge"
+        }
       },
       {
-        "label": "Human hand-off",
-        "sub": "full context",
-        "x": 22,
-        "y": 62
+        "id": "templates",
+        "label": "Start from your industry",
+        "title": "Start from a chat made for your kind of business",
+        "text": "Nine ready-made chat workflows for shops, clinics, restaurants, real estate, software, services and more. Pick one, finish the marked steps and go live.",
+        "points": [
+          "Hand-off with a call-back when nobody is free",
+          "Bookings arrive as requests for you to confirm"
+        ],
+        "shot": {
+          "src": "agentic-chat-industry-chat-templates",
+          "bar": "app.divvylore.com · Templates",
+          "alt": "A gallery of ready-made chat workflows for different industries."
+        },
+        "link": {
+          "label": "Guide: ready-made chats for your industry",
+          "url": "https://blog.divvylore.com/features/agentic-chat/industry-chat-templates"
+        }
+      },
+      {
+        "id": "workflow",
+        "label": "Decide the path",
+        "title": "Decide what happens in each conversation",
+        "text": "A chat runs through a workflow you can see: recognise the visitor, look them up in your own system, send them to the right agent or person. Change a step and the next chat follows it.",
+        "points": [
+          "Look up orders or bookings in your own system",
+          "Route by what the visitor wants"
+        ],
+        "shot": {
+          "src": "agentic-chat-install-chat-on-any-website",
+          "bar": "app.divvylore.com · Workflow",
+          "alt": "A chat workflow drawn as connected steps in the workflow designer."
+        },
+        "link": {
+          "label": "Guide: chat on any website",
+          "url": "https://blog.divvylore.com/features/agentic-chat/install-chat-on-any-website"
+        }
+      },
+      {
+        "id": "look",
+        "label": "Make it look like you",
+        "title": "Make the chat look like your brand",
+        "text": "Set the chat's name, title, avatar, colour and font, the opening questions visitors can tap, and suggested next questions that keep the conversation moving.",
+        "points": [
+          "On a site built with openhlink, the chat takes the site's colours by itself"
+        ],
+        "shot": {
+          "src": "agentic-chat-chat-appearance",
+          "bar": "app.divvylore.com · Chat appearance",
+          "alt": "Chat appearance settings with colours, avatar, greeting and opening questions."
+        },
+        "link": {
+          "label": "Guide: make the chat look like you",
+          "url": "https://blog.divvylore.com/features/agentic-chat/chat-appearance"
+        }
+      },
+      {
+        "id": "test",
+        "label": "Test before going live",
+        "title": "Try it as a visitor before anyone else does",
+        "text": "The real chat sits next to a picture of your workflow, and each step lights up as the conversation reaches it. Try the awkward questions too: an angry customer, a wrong order number, something you do not sell.",
+        "points": [
+          "Uses your last saved version",
+          "Change a step, save and restart the test"
+        ],
+        "shot": {
+          "src": "agentic-chat-test-your-chat",
+          "bar": "Sample site · Harbour Café",
+          "alt": "Testing the chat as a visitor on a sample site."
+        },
+        "link": {
+          "label": "Guide: test before you go live",
+          "url": "https://blog.divvylore.com/features/agentic-chat/test-your-chat"
+        }
+      },
+      {
+        "id": "queues",
+        "label": "Share the work",
+        "title": "Share chats fairly across your team",
+        "text": "Queues pass waiting chats to the right people: round robin, least busy or by priority, with a limit on how many chats one person handles at once.",
+        "points": [
+          "Working days, hours and time zone for each person",
+          "A chat nobody picks up in time goes to the next person"
+        ],
+        "shot": {
+          "src": "agentic-chat-support-queues",
+          "bar": "app.divvylore.com · Queues",
+          "alt": "Support queues with team members, working hours and waiting chats."
+        },
+        "link": {
+          "label": "Guide: support queues and working hours",
+          "url": "https://blog.divvylore.com/features/agentic-chat/support-queues"
+        }
+      }
+    ]
+  },
+  "control": {
+    "id": "control",
+    "eyebrow": "Your control",
+    "title": "The agent works for you. You decide how far.",
+    "lead": "Most worries about AI chat come down to one question: what will it say, and what will it do, when nobody is watching? Here is how that is handled.",
+    "items": [
+      {
+        "title": "It answers from your sources",
+        "text": "Built-in rules keep agents on topic, answering from what you gave them, and asking before they save anyone's details."
+      },
+      {
+        "title": "Approval where it matters",
+        "text": "Put a human approval on any step. The work waits until someone on your team approves or rejects it."
+      },
+      {
+        "title": "Every step is on record",
+        "text": "Open any run to see when it started, what started it and the exact input and output of every step. Chat workflows list each conversation, so you can see the path it took."
+      },
+      {
+        "title": "Your data stays yours",
+        "text": "Each workspace has its own database. Keys are kept in a key vault, and card payments are handled by Stripe."
+      },
+      {
+        "title": "People see only what they should",
+        "text": "Sign in with Google or Microsoft. Roles decide who can see, change, approve or delete, and the server checks every request."
+      },
+      {
+        "title": "Pick the AI model",
+        "text": "Choose the AI provider and model for each agent, and change it later without rebuilding anything."
+      }
+    ]
+  },
+  "goodToKnow": {
+    "title": "Good to know before you start",
+    "lead": "A few things we would rather you hear from us now than find out later.",
+    "items": [
+      "AI replies use credits. Every plan includes a monthly amount, and the usage page shows which agent and workflow used them, by day.",
+      "Guardrails are strong instructions, not a guarantee. No AI is right every time, so test your agent and keep a human approval on anything that matters.",
+      "WhatsApp, Messenger and Instagram only allow replies within 24 hours of the customer's last message. That rule is theirs, and it applies to every tool.",
+      "Answering on X needs your own X developer account.",
+      "Our own administrators can open your workspace, for example to help you with a problem. Every entry is recorded.",
+      "You can change plan, download invoices or cancel from your account, without writing to us."
+    ]
+  },
+  "guides": {
+    "eyebrow": "From the blog",
+    "title": "Practical guides, written by the team",
+    "lead": "How to set up, test and run AI chat well, whether you use Divvylore or not.",
+    "readLabel": "Read the guide",
+    "items": [
+      {
+        "title": "How to set up an AI chat agent that answers from your own content",
+        "text": "What to teach your agent, how to test it with real questions, and how to put it on your website.",
+        "url": "https://blog.divvylore.com/guides/ai-chat-agent-setup"
+      },
+      {
+        "title": "AI to human hand-off, without making customers repeat themselves",
+        "text": "When to bring in a person, how to reach someone who is actually available, and what to do when nobody is.",
+        "url": "https://blog.divvylore.com/guides/ai-to-human-hand-off"
+      },
+      {
+        "title": "Turn chat conversations into leads, without a pop-up",
+        "text": "Ask for details at the right moment, and let every lead arrive in your CRM with its context.",
+        "url": "https://blog.divvylore.com/guides/capture-leads-in-chat"
       }
     ],
-    "chat": {
-      "title": "Support agent · Online",
-      "messages": [
-        {
-          "text": "Where is my order #4821?"
-        },
-        {
-          "text": "It shipped yesterday and arrives Thursday.",
-          "out": true
-        },
-        {
-          "text": "Can I change the address?"
-        }
-      ]
+    "more": {
+      "label": "All 127 features, with a guide for each",
+      "url": "https://blog.divvylore.com/features"
     }
-  },
-  "audience": {
-    "intro": "Built for teams who want every website conversation answered, including",
-    "roles": [
-      {
-        "id": "sales",
-        "label": "Sales",
-        "action": "can",
-        "outcome": "Qualify leads and book meetings from every visit"
-      },
-      {
-        "id": "support",
-        "label": "Support",
-        "action": "can",
-        "outcome": "Resolve common questions without a queue"
-      },
-      {
-        "id": "service",
-        "label": "Service desks",
-        "action": "can",
-        "outcome": "Pick up hand-offs with the whole chat in view"
-      },
-      {
-        "id": "ops",
-        "label": "Founders",
-        "action": "can",
-        "outcome": "Put an agent on the site in an afternoon"
-      },
-      {
-        "id": "you",
-        "label": "You",
-        "action": "can",
-        "outcome": "Answer visitors on web, WhatsApp, Messenger and Telegram"
-      }
-    ]
-  },
-  "proof": [
-    {
-      "title": "Workflows, not a bare chatbot.",
-      "body": "Each conversation follows steps you design: identify the visitor, look them up, then let the agent answer."
-    },
-    {
-      "title": "Sales and support together.",
-      "body": "Qualify leads and resolve issues from the same agent and the same inbox."
-    },
-    {
-      "title": "Humans stay in control.",
-      "body": "Guardrails, live hand-off and full conversation history when it matters."
-    }
-  ],
-  "integrations": {
-    "titleLine1": "Plug AI chat into your website &",
-    "titleLine2": "the systems behind it",
-    "subtitle": "Add the chat widget to your domain, connect the tools your team already uses, and reach visitors on the channels they prefer.",
-    "cta": "See how it works",
-    "items": [
-      "Website chat widget",
-      "Lead capture",
-      "Live chat & hand-off",
-      "Support queues",
-      "Chat history",
-      "WhatsApp, Messenger, Telegram",
-      "Your own data lookups",
-      "Guardrails"
-    ]
-  },
-  "productBlocks": [
-    {
-      "id": "agents",
-      "eyebrow": "AI agents",
-      "titleLine1": "Build AI agents",
-      "titleLine2": "you can actually follow",
-      "body": "Configure instructions, tools and guardrails. Inspect every reply. Keep people in the loop when confidence drops or stakes rise.",
-      "points": [
-        "Sales and support from one agent",
-        "Agents act through tools you approve",
-        "Guardrails keep answers on-brand"
-      ],
-      "mock": [
-        {
-          "tone": "ink",
-          "text": "Agent · Sales & Support"
-        },
-        {
-          "tone": "soft",
-          "text": "Tool: capture lead"
-        },
-        {
-          "tone": "soft",
-          "text": "Tool: check order status"
-        },
-        {
-          "tone": "accent",
-          "text": "Guardrail: escalate if unsure"
-        }
-      ]
-    },
-    {
-      "id": "workflows",
-      "eyebrow": "Workflows",
-      "titleLine1": "Workflows that decide",
-      "titleLine2": "each conversation",
-      "body": "Design the path a conversation takes: recognise the visitor, look them up in your own system, choose the right agent, and decide when a person steps in.",
-      "points": [
-        "Identify the visitor first",
-        "Look up records in your own system",
-        "Route to the right agent or person"
-      ],
-      "mock": [
-        {
-          "tone": "ink",
-          "text": "Chat started"
-        },
-        {
-          "tone": "soft",
-          "text": "Identify visitor by email"
-        },
-        {
-          "tone": "soft",
-          "text": "Look up customer record"
-        },
-        {
-          "tone": "accent",
-          "text": "Agent answers with context"
-        }
-      ]
-    },
-    {
-      "id": "live-chat",
-      "eyebrow": "Live chat & queues",
-      "titleLine1": "Hand off to people",
-      "titleLine2": "without losing the thread",
-      "body": "When a visitor needs a person, the conversation moves to a support queue with the full history. Your team answers live in the same window.",
-      "points": [
-        "Live chat with human hand-off",
-        "Support queues for your team",
-        "Full chat history and leads in one place"
-      ],
-      "mock": [
-        {
-          "tone": "ink",
-          "text": "Queue · Billing"
-        },
-        {
-          "tone": "soft",
-          "text": "3 conversations waiting"
-        },
-        {
-          "tone": "soft",
-          "text": "Agent summary attached"
-        },
-        {
-          "tone": "accent",
-          "text": "Picked up by a teammate"
-        }
-      ]
-    },
-    {
-      "id": "channels",
-      "eyebrow": "Channels",
-      "titleLine1": "One agent,",
-      "titleLine2": "everywhere your customers chat",
-      "body": "Run the same agent on your website, WhatsApp, Messenger and Telegram. Same instructions, same guardrails, one place to review conversations.",
-      "points": [
-        "Website widget on your domain",
-        "WhatsApp, Messenger and Telegram",
-        "One history across channels"
-      ],
-      "mock": [
-        {
-          "tone": "ink",
-          "text": "Agent · Store assistant"
-        },
-        {
-          "tone": "soft",
-          "text": "Website widget: live"
-        },
-        {
-          "tone": "soft",
-          "text": "WhatsApp: connected"
-        },
-        {
-          "tone": "accent",
-          "text": "Telegram: connected"
-        }
-      ]
-    }
-  ],
-  "control": {
-    "titleLine1": "See every step.",
-    "titleLine2": "Steer every outcome.",
-    "subtitle": "Other tools lock you into opaque chat. With Agentic Chat you see the workflow, the tools the agent used, the outcome and every hand-off, then tighten the loop.",
-    "points": [
-      {
-        "title": "Configure without guessing",
-        "description": "Instructions, tools and brand voice side by side with a live preview."
-      },
-      {
-        "title": "Test with real scenarios",
-        "description": "Try sales and support paths before visitors reach production."
-      },
-      {
-        "title": "Improve from outcomes",
-        "description": "Review chats, leads and escalations, then ship the next version."
-      }
-    ]
-  },
-  "howItWorks": {
-    "titleLine1": "Move fast.",
-    "titleLine2": "Break nothing.",
-    "subtitle": "Short feedback loops from first chat to ongoing improvement.",
-    "steps": [
-      {
-        "title": "Create your agent",
-        "description": "Give it instructions, your brand voice and the tools it may use."
-      },
-      {
-        "title": "Design the workflow",
-        "description": "Decide how each conversation runs: identify, look up, answer, hand off."
-      },
-      {
-        "title": "Go live on your site",
-        "description": "Add the chat widget to your website and connect messaging channels."
-      },
-      {
-        "title": "Improve from real chats",
-        "description": "Review history, fix weak spots and keep your team in the loop."
-      }
-    ]
-  },
-  "stories": {
-    "id": "scenarios",
-    "eyebrow": "Where it fits",
-    "titleLine1": "Common ways teams",
-    "titleLine2": "use Agentic Chat",
-    "items": [
-      {
-        "headline": "Support that answers before the queue",
-        "metric": "for repeat questions and order lookups",
-        "body": "The workflow identifies the customer, looks up their order and lets the agent answer. Anything unusual goes to a support queue with the whole chat attached.",
-        "fit": "Fits: customer success and support teams"
-      },
-      {
-        "headline": "Sales conversations after hours",
-        "metric": "for pricing questions and demo requests",
-        "body": "Visitors ask about pricing at midnight. The agent answers, captures the lead and offers a meeting, so your team starts the day with context.",
-        "fit": "Fits: founders and B2B sales teams"
-      }
-    ]
-  },
-  "enterprise": {
-    "eyebrow": "Built for customer-facing work",
-    "titleLine1": "Reliable. Controllable.",
-    "titleLine2": "Ready to ship.",
-    "subtitle": "Run chat agents with the governance teams expect: isolation, guardrails and clear hand-off paths.",
-    "cards": [
-      {
-        "title": "Security and control",
-        "description": "Tenant isolation, scoped execution and protected service boundaries."
-      },
-      {
-        "title": "Observability",
-        "description": "Chat history, lead outcomes and usage, so you know what the agent is doing."
-      },
-      {
-        "title": "Human-in-the-loop",
-        "description": "Escalate by policy with full context. Never a black-box dead end."
-      },
-      {
-        "title": "AI guardrails",
-        "description": "Keep responses on-brand and reduce off-topic or unsafe outputs."
-      }
-    ]
   },
   "pricing": {
-    "title": "Simple, transparent pricing",
-    "subtitle": "Start free. Pick the chat capacity you need, with limits clear up front.",
+    "title": "Prices you can see before you talk to anyone",
+    "subtitle": "Every price and limit is on this page. Start with the free trial, then pick the plan that fits.",
     "includesTitle": "Every plan includes",
     "viewsLabel": "Plans",
     "popularLabel": "Most popular",
@@ -579,38 +545,48 @@
         "ctaLabel": "Contact Sales",
         "planCode": "scale"
       }
-    ]
+    ],
+    "eyebrow": "Pricing"
   },
   "faq": {
-    "title": "Frequently asked questions",
+    "title": "Questions people ask before signing up",
+    "lead": "Not answered here? Write to",
     "items": [
       {
-        "question": "Do I need a new website to use Agentic Chat?",
-        "answer": "No. Add the chat widget to the site you already have. It works on any website where you can paste a snippet."
+        "question": "Do I need a new website?",
+        "answer": "No. Paste one snippet into the site you already have. It works with any site builder. If you build your site with our sister product openhlink, you switch the chat on with one choice instead."
       },
       {
-        "question": "Is this only for support chat?",
-        "answer": "No. The same agent handles sales and support: answering questions, capturing leads, looking up records and handing off to your team."
+        "question": "What does the agent know?",
+        "answer": "Only what you give it: your website pages, documents you upload and answers you write. You can refresh those sources on a schedule, and test the agent as a visitor before it goes live."
       },
       {
-        "question": "Can the agent use our own data?",
-        "answer": "Yes. Workflows can identify the visitor and look them up in your own system before the agent replies, so answers use real context."
+        "question": "What happens when it doesn't know the answer?",
+        "answer": "You decide. It can say so and offer to pass the conversation to a person, collect the visitor's details for a follow-up, or route the chat to a team queue."
       },
       {
-        "question": "Can we keep a human in the loop?",
-        "answer": "Yes. Hand conversations to people through support queues and live chat, with the full history attached."
+        "question": "Can it look up a customer's order or booking?",
+        "answer": "Yes. A workflow step can find the visitor in your shop, booking or customer system, so the agent answers about their own order. Visitors can prove who they are with a code by email or text."
       },
       {
-        "question": "Which channels are supported?",
-        "answer": "Your website chat widget, plus WhatsApp, Messenger and Telegram for the same agent."
+        "question": "Which channels does it cover?",
+        "answer": "Your website chat, plus WhatsApp, Messenger, Instagram, X and Telegram once you connect them. It is the same agent with the same knowledge, and every conversation lands in one history."
       },
       {
-        "question": "Where do registration and login happen?",
-        "answer": "All account actions happen in app.divvylore.com."
+        "question": "How is it priced?",
+        "answer": "Each plan has a monthly price and a monthly amount of AI credits, shown above. Credits pay for the AI's work; you can see what used them and buy more or change plan at any time."
       },
       {
-        "question": "Need a website that ranks?",
-        "answer": "Our sister product builds fast, SEO-ready websites and grows them with content. Agentic Chat plugs into it when you have both.",
+        "question": "Who is behind Divvylore?",
+        "answer": "Divvylore builds one platform for your website, chat, content and CRM. Our About page says who we are and why we built it.",
+        "link": {
+          "label": "About us",
+          "url": "https://blog.divvylore.com/about"
+        }
+      },
+      {
+        "question": "Need a website as well?",
+        "answer": "openhlink, our website builder, makes the site and keeps it growing with planned articles. The chat switches on there with one choice.",
         "link": {
           "label": "See openhlink.com",
           "url": "https://openhlink.com"
@@ -619,17 +595,65 @@
     ]
   },
   "closing": {
-    "titleLine1": "Simple enough to launch.",
-    "titleLine2": "Smart enough to run around the clock.",
-    "subtitle": "Answer every visitor on your website with AI chat agents you can see and control.",
-    "cta": "Start building"
+    "title": "Try it on your own website this week",
+    "subtitle": "Add your pages, pick a ready-made chat for your industry and test it as a visitor. If it does not answer your customers well, you have lost an afternoon, not a contract.",
+    "cta": "Start free trial",
+    "contactLabel": "Ask us a question"
   },
   "footer": {
-    "copyright": "© 2026 Divvylore. All rights reserved.",
+    "copyright": "© 2026 Divvylore",
     "crossLink": {
       "text": "Need a website that ranks?",
       "label": "See openhlink.com",
       "url": "https://openhlink.com"
-    }
+    },
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "How it works",
+            "url": "#how-it-works"
+          },
+          {
+            "label": "Inside the product",
+            "url": "#product"
+          },
+          {
+            "label": "Your control",
+            "url": "#control"
+          },
+          {
+            "label": "Pricing",
+            "url": "#pricing"
+          },
+          {
+            "label": "All features",
+            "url": "https://blog.divvylore.com/features"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "About",
+            "url": "https://blog.divvylore.com/about"
+          },
+          {
+            "label": "Blog and guides",
+            "url": "https://blog.divvylore.com/blog"
+          },
+          {
+            "label": "Privacy",
+            "url": "https://blog.divvylore.com/privacy-policy"
+          },
+          {
+            "label": "Terms",
+            "url": "https://blog.divvylore.com/terms-and-conditions"
+          }
+        ]
+      }
+    ]
   }
 }

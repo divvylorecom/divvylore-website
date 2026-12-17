@@ -1,70 +1,60 @@
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowRight, Check, CheckCircle2, Minus, Plus } from "lucide-react";
 import siteContent from "../../content/SiteContent.json";
 import {
   Page,
   Container,
+  Section,
+  SectionHead,
+  Eyebrow,
+  DisplayTitle,
+  SectionLead,
+  BtnPrimary,
+  BtnSecondary,
+  TextLink,
   Hero,
-  CardStack,
-  StackCard,
-  BelowStack,
-  FlatSection,
   HeroGrid,
   HeroCopy,
   HeroTitle,
-  HeroTitleAccent,
   HeroLead,
   HeroActions,
-  BtnPrimary,
-  BtnSecondary,
-  HeroVisual,
-  CanvasNode,
-  CanvasLine,
-  ChatPreview,
-  ChatHead,
-  ChatDot,
-  ChatBody,
-  Bubble,
-  AudienceIntro,
-  RoleTabs,
-  RoleTab,
-  RoleOutcome,
-  RoleLabel,
-  RoleAction,
-  RoleResult,
-  ProofGrid,
-  ProofCard,
-  ProofTitle,
-  ProofBody,
-  Eyebrow,
-  DisplayTitle,
-  DisplayAccent,
-  SectionLead,
-  ChipRow,
-  Chip,
-  BlockGrid,
-  PointList,
-  PointItem,
-  MockPanel,
-  MockRow,
-  ControlGrid,
-  ControlCard,
-  ControlTitle,
-  ControlText,
-  StepsGrid,
-  StepCard,
-  StepIndex,
+  HeroNote,
+  HeroShot,
+  Shot,
+  ShotFrame,
+  ShotBar,
+  ShotImg,
+  ShotCaption,
+  FactRow,
+  FactItem,
+  FactTitle,
+  FactText,
+  StepList,
+  StepRow,
+  StepNumber,
   StepTitle,
   StepText,
-  StoriesGrid,
-  StoryCard,
-  StoryHeadline,
-  StoryMetric,
-  StoryQuote,
-  StoryRole,
-  EnterpriseGrid,
-  EnterpriseCard,
+  StepPoints,
+  Point,
+  Tour,
+  TourTabs,
+  TourTab,
+  TourPanel,
+  TourText,
+  TourTitle,
+  Gallery,
+  ControlGrid,
+  ControlItem,
+  ControlTitle,
+  ControlText,
+  NoteBox,
+  NoteList,
+  Proof,
+  GuideGrid,
+  GuideCard,
+  GuideTitle,
+  GuideText,
+  GuideMeta,
   BillingToggle,
   BillingToggleBtn,
   PricingToggles,
@@ -99,17 +89,71 @@ import {
   PlanIncludesList,
   PlanProducts,
   PlanFeatureItem,
-  FaqBlock,
+  FaqLayout,
   FaqList,
   FaqRow,
   FaqSummary,
   FaqBody,
+  Closing,
   ClosingInner,
-  ClosingTitle,
-  ClosingAccent,
-  ClosingLead,
   ClosingActions,
 } from "./styles";
+
+/** A product screenshot: a file under /img/product (with a 760px copy), what it shows, and the bar text. */
+type ShotContent = { src: string; alt: string; caption?: string; bar?: string; width?: number; height?: number };
+type LinkContent = { label: string; url: string };
+type StepContent = { title: string; text: string; points?: string[]; shot: ShotContent; link?: LinkContent };
+type TourItem = { id: string; label: string; title: string; text: string; points?: string[]; shot: ShotContent; link?: LinkContent };
+
+const ProductShot = ({ shot, priority = false }: { shot: ShotContent; priority?: boolean }) => {
+  // Each picture has a full copy and a smaller one: 760px wide, or a cropped picture's width / 1.6.
+  const full = shot.width || 1440;
+  const small = shot.width ? Math.round(shot.width / 1.6) : 760;
+  return (
+    <Shot>
+      <ShotFrame>
+        {shot.bar && (
+          <ShotBar aria-hidden="true">
+            <span>{shot.bar}</span>
+          </ShotBar>
+        )}
+        <ShotImg
+          src={`/img/product/${shot.src}.webp`}
+          srcSet={`/img/product/${shot.src}-760.webp ${small}w, /img/product/${shot.src}.webp ${full}w`}
+          sizes={priority ? "(max-width: 980px) 100vw, 520px" : "(max-width: 860px) 100vw, 760px"}
+          width={shot.width || 1440}
+          height={shot.height || 900}
+          alt={shot.alt}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          {...(priority ? { fetchpriority: "high" } : {})}
+        />
+      </ShotFrame>
+      {shot.caption && <ShotCaption>{shot.caption}</ShotCaption>}
+    </Shot>
+  );
+};
+
+const Points = ({ items }: { items?: string[] }) =>
+  items && items.length > 0 ? (
+    <StepPoints>
+      {items.map((item) => (
+        <Point key={item}>
+          <Check size={17} aria-hidden="true" />
+          <span>{item}</span>
+        </Point>
+      ))}
+    </StepPoints>
+  ) : null;
+
+const Head = ({ eyebrow, title, lead, id }: { eyebrow?: string; title?: string; lead?: ReactNode; id?: string }) => (
+  <SectionHead>
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <DisplayTitle id={id}>{title}</DisplayTitle>
+    {lead && <SectionLead>{lead}</SectionLead>}
+  </SectionHead>
+);
+
 
 type BillingCycle = "monthly" | "yearly";
 
@@ -154,15 +198,6 @@ type ProductResponse = { key: string; name?: string; highlights?: string[]; limi
 
 /** A plan number the site shows: the plan field, and its words with {n} for the number. */
 type LimitRow = { field: string; label?: string; text?: string; one?: string; unlimited?: string; type?: "yes" };
-
-type AudienceRole = {
-  id: string;
-  label: string;
-  action: string;
-  outcome: string;
-};
-
-type MockLine = { tone?: "accent" | "soft" | "ink"; text: string };
 
 const APP_URL: string = (siteContent as any).appUrls?.base || "https://app.divvylore.com";
 const PRODUCT: string = (siteContent as any).product;
@@ -242,9 +277,6 @@ const buildFallbackPlans = (raw: any): PricingPlanResponse[] => {
 
 const Home = () => {
   const content = siteContent as any;
-  const reduceMotion = useReducedMotion();
-  const roles = (content.audience?.roles || []) as AudienceRole[];
-  const [activeRole, setActiveRole] = useState(roles[0]?.id || "sales");
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const fallbackPlans = useMemo(() => buildFallbackPlans(content), [content]);
   const [plans, setPlans] = useState<PricingPlanResponse[]>(fallbackPlans);
@@ -257,18 +289,6 @@ const Home = () => {
   // Which product each product-only limit belongs to (the catalog's `limits`), so a card shows only
   // the limits of the products its plan sells.
   const [limitOwners, setLimitOwners] = useState<Record<string, string>>({});
-  const productBlocks = content.productBlocks || [];
-
-  useEffect(() => {
-    if (!roles.length || reduceMotion) return;
-    const timer = window.setInterval(() => {
-      setActiveRole((current) => {
-        const idx = roles.findIndex((role) => role.id === current);
-        return roles[(idx + 1) % roles.length]?.id || roles[0].id;
-      });
-    }, 3200);
-    return () => window.clearInterval(timer);
-  }, [roles, reduceMotion]);
 
   useEffect(() => {
     // Only call the portal from hosts it allows (CORS). Elsewhere (local preview,
@@ -417,305 +437,225 @@ const Home = () => {
   const showCompare = plansLive && shownPlans.length > 1 && compareRows.length > 0;
   const source =
     typeof window !== "undefined" ? window.location.hostname : content.brand?.domain || "";
-  const selectedRole = roles.find((role) => role.id === activeRole) || roles[0];
 
   const buildAuthUrl = (path: string, params?: Record<string, string>) => {
     const query = new URLSearchParams({ source, product: PRODUCT, ...(params || {}) }).toString();
     return `${APP_URL}${path}?${query}`;
   };
 
-  let cardIndex = 0;
-  const nextIndex = () => cardIndex++;
+  const tourItems = (content.tour?.items || []) as TourItem[];
+  const [tourId, setTourId] = useState(tourItems[0]?.id || "");
+  const tourItem = tourItems.find((item) => item.id === tourId) || tourItems[0];
+  // The trial line under the hero comes from the live trial plan, so it never promises what Admin changed.
+  const heroNote = trial
+    ? [fill(content.pricing?.trial?.title, { days: String(trial.trialDurationDays || 0) }), ...trialFacts].join(" · ")
+    : content.hero?.note;
 
   return (
     <Page>
-      <Hero id="hero">
+      <Hero id="top">
         <Container>
           <HeroGrid>
-            <HeroCopy>
-              <m.div
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: easeOut }}
-              >
-                <HeroTitle>
-                  {content.hero?.titleLine1}
-                  <br />
-                  {content.hero?.titleLine2}
-                  <HeroTitleAccent>{content.hero?.titleAccent}</HeroTitleAccent>
-                </HeroTitle>
-              </m.div>
-              <HeroLead>{content.hero?.description}</HeroLead>
-              <HeroActions>
-                <BtnPrimary
-                  href={buildAuthUrl(REGISTER_PATH, { placement: "hero" })}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {content.hero?.primaryCta?.label}
-                  <ArrowRight size={16} />
-                </BtnPrimary>
-                <BtnSecondary href={content.hero?.secondaryCta?.url || "#pricing"}>
-                  {content.hero?.secondaryCta?.label}
-                </BtnSecondary>
-              </HeroActions>
-            </HeroCopy>
-
-            <HeroVisual aria-hidden>
-              <CanvasLine />
-              {(content.heroVisual?.nodes || []).map(
-                (node: { label: string; sub: string; x: number; y: number; accent?: boolean }) => (
-                  <CanvasNode key={node.label} $x={node.x} $y={node.y} $accent={!!node.accent}>
-                    {node.label}
-                    <span>{node.sub}</span>
-                  </CanvasNode>
-                ),
-              )}
-              {content.heroVisual?.chat && (
-                <ChatPreview>
-                  <ChatHead>
-                    <ChatDot />
-                    {content.heroVisual.chat.title}
-                  </ChatHead>
-                  <ChatBody>
-                    {(content.heroVisual.chat.messages || []).map(
-                      (msg: { text: string; out?: boolean }) => (
-                        <Bubble key={msg.text} $out={!!msg.out}>
-                          {msg.text}
-                        </Bubble>
-                      ),
-                    )}
-                  </ChatBody>
-                </ChatPreview>
-              )}
-            </HeroVisual>
+          <HeroCopy>
+            {content.hero?.eyebrow && <Eyebrow>{content.hero.eyebrow}</Eyebrow>}
+            <HeroTitle>{content.hero?.title}</HeroTitle>
+            <HeroLead>{content.hero?.description}</HeroLead>
+            <HeroActions>
+              <BtnPrimary href={buildAuthUrl(REGISTER_PATH, { placement: "hero" })}>
+                {content.hero?.primaryCta?.label}
+                <ArrowRight size={17} aria-hidden="true" />
+              </BtnPrimary>
+              <BtnSecondary href={content.hero?.secondaryCta?.url || "#pricing"}>
+                {content.hero?.secondaryCta?.label}
+              </BtnSecondary>
+            </HeroActions>
+            {heroNote && <HeroNote>{heroNote}</HeroNote>}
+          </HeroCopy>
+          {content.hero?.shot && (
+            <HeroShot>
+              <ProductShot shot={content.hero.shot} priority />
+            </HeroShot>
+          )}
           </HeroGrid>
         </Container>
       </Hero>
 
-      <CardStack>
-        <StackCard id="use-cases" $index={nextIndex()} $glow="rose">
+      {(content.facts || []).length > 0 && (
+        <Container>
+          <FactRow>
+            {(content.facts as { title: string; text: string }[]).map((fact) => (
+              <FactItem key={fact.title}>
+                <FactTitle>{fact.title}</FactTitle>
+                <FactText>{fact.text}</FactText>
+              </FactItem>
+            ))}
+          </FactRow>
+        </Container>
+      )}
+
+      {content.steps && (
+        <Section id={content.steps.id} aria-labelledby="steps-title">
           <Container>
-            <AudienceIntro>{content.audience?.intro}</AudienceIntro>
-            <RoleTabs>
-              {roles.map((role) => (
-                <RoleTab
-                  key={role.id}
-                  type="button"
-                  $active={role.id === activeRole}
-                  onClick={() => setActiveRole(role.id)}
-                >
-                  {role.label}
-                </RoleTab>
-              ))}
-            </RoleTabs>
-            <RoleOutcome>
-              <AnimatePresence mode="wait">
-                {selectedRole && (
-                  <m.div
-                    key={selectedRole.id}
-                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                    transition={{ duration: 0.28, ease: easeOut }}
-                    style={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      gap: "0.45rem 0.65rem",
-                      alignItems: "baseline",
-                    }}
-                  >
-                    <RoleLabel>{selectedRole.label}</RoleLabel>
-                    <RoleAction>{selectedRole.action}</RoleAction>
-                    <RoleResult>{selectedRole.outcome}</RoleResult>
-                  </m.div>
-                )}
-              </AnimatePresence>
-            </RoleOutcome>
-
-            <ProofGrid style={{ marginTop: "2.2rem" }}>
-              {(content.proof || []).map((item: { title: string; body: string }) => (
-                <ProofCard key={item.title}>
-                  <ProofTitle>{item.title}</ProofTitle>
-                  <ProofBody>{item.body}</ProofBody>
-                </ProofCard>
-              ))}
-            </ProofGrid>
-          </Container>
-        </StackCard>
-
-        <StackCard id="product" $index={nextIndex()} $glow="indigo">
-          <Container>
-            <DisplayTitle>
-              {content.integrations?.titleLine1}
-              <DisplayAccent>{content.integrations?.titleLine2}</DisplayAccent>
-            </DisplayTitle>
-            <SectionLead>{content.integrations?.subtitle}</SectionLead>
-            <ChipRow>
-              {(content.integrations?.items || []).map((item: string) => (
-                <Chip key={item}>{item}</Chip>
-              ))}
-            </ChipRow>
-            <div style={{ marginTop: "1.6rem" }}>
-              <BtnSecondary href="#how-it-works">{content.integrations?.cta}</BtnSecondary>
-            </div>
-          </Container>
-        </StackCard>
-
-        {productBlocks.map(
-          (
-            block: {
-              id: string;
-              eyebrow: string;
-              titleLine1: string;
-              titleLine2: string;
-              body: string;
-              points: string[];
-              mock?: MockLine[];
-            },
-            idx: number,
-          ) => (
-            <StackCard
-              key={block.id}
-              id={block.id}
-              $index={nextIndex()}
-              $glow={(["violet", "teal", "indigo"] as const)[idx % 3]}
-            >
-              <Container>
-                <BlockGrid>
+            <Head eyebrow={content.steps.eyebrow} title={content.steps.title} lead={content.steps.lead} id="steps-title" />
+            <StepList>
+              {(content.steps.items as StepContent[]).map((step, index) => (
+                <StepRow key={step.title} $flip={index % 2 === 1}>
                   <div>
-                    <Eyebrow>{block.eyebrow}</Eyebrow>
-                    <DisplayTitle>
-                      {block.titleLine1}
-                      <DisplayAccent>{block.titleLine2}</DisplayAccent>
-                    </DisplayTitle>
-                    <SectionLead>{block.body}</SectionLead>
-                    <PointList>
-                      {block.points.map((point) => (
-                        <PointItem key={point}>
-                          <CheckCircle2 size={18} color="#2dd4bf" />
-                          <span>{point}</span>
-                        </PointItem>
-                      ))}
-                    </PointList>
+                    <StepNumber aria-hidden="true">{index + 1}</StepNumber>
+                    <StepTitle>{step.title}</StepTitle>
+                    <StepText>{step.text}</StepText>
+                    <Points items={step.points} />
+                    {step.link && (
+                      <p style={{ marginTop: "1.2rem" }}>
+                        <TextLink href={step.link.url}>
+                          {step.link.label}
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </TextLink>
+                      </p>
+                    )}
                   </div>
-                  <MockPanel aria-hidden>
-                    {(block.mock || []).map((line) => (
-                      <MockRow key={line.text} $tone={line.tone || "soft"}>
-                        {line.text}
-                      </MockRow>
-                    ))}
-                  </MockPanel>
-                </BlockGrid>
-              </Container>
-            </StackCard>
-          ),
-        )}
+                  <ProductShot shot={step.shot} />
+                </StepRow>
+              ))}
+            </StepList>
+          </Container>
+        </Section>
+      )}
 
-        <StackCard $index={nextIndex()} $glow="rose">
+      {content.gallery && (
+        <Section id={content.gallery.id} aria-labelledby="gallery-title">
           <Container>
-            <DisplayTitle>
-              {content.control?.titleLine1}
-              <DisplayAccent>{content.control?.titleLine2}</DisplayAccent>
-            </DisplayTitle>
-            <SectionLead>{content.control?.subtitle}</SectionLead>
+            <Head
+              eyebrow={content.gallery.eyebrow}
+              title={content.gallery.title}
+              lead={content.gallery.lead}
+              id="gallery-title"
+            />
+            <Gallery>
+              {(content.gallery.items as ShotContent[]).map((shot) => (
+                <ProductShot key={shot.src} shot={shot} />
+              ))}
+            </Gallery>
+            {content.gallery.link && (
+              <p style={{ marginTop: "1.75rem" }}>
+                <TextLink href={content.gallery.link.url}>
+                  {content.gallery.link.label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </TextLink>
+              </p>
+            )}
+          </Container>
+        </Section>
+      )}
+
+      {tourItem && (
+        <Section id={content.tour.id} $band aria-labelledby="tour-title">
+          <Container>
+            <Head eyebrow={content.tour.eyebrow} title={content.tour.title} lead={content.tour.lead} id="tour-title" />
+            <Tour>
+              <TourTabs role="tablist" aria-label={content.tour.title}>
+                {tourItems.map((item) => (
+                  <TourTab
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    id={`tab-${item.id}`}
+                    aria-selected={item.id === tourItem.id}
+                    aria-controls="tour-panel"
+                    $active={item.id === tourItem.id}
+                    onClick={() => setTourId(item.id)}
+                  >
+                    {item.label}
+                  </TourTab>
+                ))}
+              </TourTabs>
+              <TourPanel role="tabpanel" id="tour-panel" aria-labelledby={`tab-${tourItem.id}`}>
+                <TourText>
+                  <TourTitle>{tourItem.title}</TourTitle>
+                  <p>{tourItem.text}</p>
+                  <Points items={tourItem.points} />
+                  {tourItem.link && (
+                    <p style={{ marginTop: "0.6rem" }}>
+                      <TextLink href={tourItem.link.url}>
+                        {tourItem.link.label}
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </TextLink>
+                    </p>
+                  )}
+                </TourText>
+                <ProductShot shot={tourItem.shot} />
+              </TourPanel>
+            </Tour>
+          </Container>
+        </Section>
+      )}
+
+      {content.proof && (
+        <Section aria-labelledby="proof-title">
+          <Container>
+            <Proof>
+              <div>
+                <Eyebrow>{content.proof.eyebrow}</Eyebrow>
+                <DisplayTitle id="proof-title">{content.proof.title}</DisplayTitle>
+                <SectionLead>{content.proof.text}</SectionLead>
+                <Points items={content.proof.points} />
+                {content.proof.link && (
+                  <p style={{ marginTop: "1.4rem" }}>
+                    <TextLink href={content.proof.link.url}>
+                      {content.proof.link.label}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </TextLink>
+                  </p>
+                )}
+              </div>
+              <ProductShot shot={content.proof.shot} />
+            </Proof>
+          </Container>
+        </Section>
+      )}
+
+      {content.control && (
+        <Section id={content.control.id} aria-labelledby="control-title">
+          <Container>
+            <Head
+              eyebrow={content.control.eyebrow}
+              title={content.control.title}
+              lead={content.control.lead}
+              id="control-title"
+            />
             <ControlGrid>
-              {(content.control?.points || []).map(
-                (item: { title: string; description: string }) => (
-                  <ControlCard key={item.title}>
-                    <ControlTitle>{item.title}</ControlTitle>
-                    <ControlText>{item.description}</ControlText>
-                  </ControlCard>
-                ),
-              )}
+              {(content.control.items as { title: string; text: string }[]).map((item) => (
+                <ControlItem key={item.title}>
+                  <ControlTitle>{item.title}</ControlTitle>
+                  <ControlText>{item.text}</ControlText>
+                </ControlItem>
+              ))}
             </ControlGrid>
           </Container>
-        </StackCard>
+        </Section>
+      )}
 
-        <StackCard id="how-it-works" $index={nextIndex()} $glow="indigo">
-          <Container>
-            <DisplayTitle>
-              {content.howItWorks?.titleLine1}
-              <DisplayAccent>{content.howItWorks?.titleLine2}</DisplayAccent>
-            </DisplayTitle>
-            <SectionLead>{content.howItWorks?.subtitle}</SectionLead>
-            <PointList style={{ marginTop: "1.4rem" }}>
-              {(content.howItWorks?.steps || []).slice(0, 4).map(
-                (step: { title: string }) => (
-                  <PointItem key={step.title}>
-                    <CheckCircle2 size={18} color="#ffffff" />
-                    <span>{step.title}</span>
-                  </PointItem>
-                ),
-              )}
-            </PointList>
-            <StepsGrid>
-              {(content.howItWorks?.steps || []).map(
-                (step: { title: string; description: string }, idx: number) => (
-                  <StepCard key={step.title}>
-                    <StepIndex>{String(idx + 1).padStart(2, "0")}</StepIndex>
-                    <StepTitle>{step.title}</StepTitle>
-                    <StepText>{step.description}</StepText>
-                  </StepCard>
-                ),
-              )}
-            </StepsGrid>
-          </Container>
-        </StackCard>
-
-        {(content.stories?.items || []).length > 0 && (
-          <StackCard id={content.stories?.id} $index={nextIndex()} $glow="teal">
-            <Container>
-              <Eyebrow>{content.stories?.eyebrow}</Eyebrow>
-              <DisplayTitle>
-                {content.stories?.titleLine1}
-                <DisplayAccent>{content.stories?.titleLine2}</DisplayAccent>
+      {content.goodToKnow && (
+        <Container>
+          <NoteBox aria-labelledby="good-to-know-title">
+            <div>
+              <DisplayTitle id="good-to-know-title" style={{ fontSize: "clamp(1.5rem, 2.6vw, 2rem)" }}>
+                {content.goodToKnow.title}
               </DisplayTitle>
-              <StoriesGrid>
-                {(content.stories?.items || []).map(
-                  (story: { headline: string; metric: string; body: string; fit: string }) => (
-                    <StoryCard key={story.headline}>
-                      <div>
-                        <StoryHeadline>{story.headline}</StoryHeadline>
-                        <StoryMetric>{story.metric}</StoryMetric>
-                      </div>
-                      <StoryQuote>{story.body}</StoryQuote>
-                      <StoryRole>{story.fit}</StoryRole>
-                    </StoryCard>
-                  ),
-                )}
-              </StoriesGrid>
-            </Container>
-          </StackCard>
-        )}
+              <SectionLead style={{ fontSize: "1rem" }}>{content.goodToKnow.lead}</SectionLead>
+            </div>
+            <NoteList>
+              {(content.goodToKnow.items as string[]).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </NoteList>
+          </NoteBox>
+        </Container>
+      )}
 
-        <StackCard $index={nextIndex()} $glow="violet">
+      <Section id="pricing" $band aria-labelledby="pricing-title">
           <Container>
-            <Eyebrow>{content.enterprise?.eyebrow}</Eyebrow>
-            <DisplayTitle>
-              {content.enterprise?.titleLine1}
-              <DisplayAccent>{content.enterprise?.titleLine2}</DisplayAccent>
-            </DisplayTitle>
-            <SectionLead>{content.enterprise?.subtitle}</SectionLead>
-            <EnterpriseGrid>
-              {(content.enterprise?.cards || []).map(
-                (card: { title: string; description: string }) => (
-                  <EnterpriseCard key={card.title}>
-                    <ControlTitle>{card.title}</ControlTitle>
-                    <ControlText>{card.description}</ControlText>
-                  </EnterpriseCard>
-                ),
-              )}
-            </EnterpriseGrid>
-          </Container>
-        </StackCard>
-      </CardStack>
-
-      <BelowStack>
-        <FlatSection id="pricing">
-          <Container>
-            <DisplayTitle>{content.pricing?.title}</DisplayTitle>
-            <SectionLead>{content.pricing?.subtitle}</SectionLead>
+            <Head eyebrow={content.pricing?.eyebrow} title={content.pricing?.title} lead={content.pricing?.subtitle} id="pricing-title" />
             {includes.length > 0 && (
               <PlanIncludes aria-label={content.pricing?.includesTitle}>
                 <PlanIncludesTitle>{content.pricing?.includesTitle}</PlanIncludesTitle>
@@ -955,71 +895,87 @@ const Home = () => {
               </CompareBlock>
             )}
           </Container>
-        </FlatSection>
+        </Section>
 
-        <FlatSection id="faq">
+      {content.guides && (
+        <Section $band aria-labelledby="guides-title">
           <Container>
-            <FaqBlock>
-              <DisplayTitle>{content.faq?.title}</DisplayTitle>
-              <FaqList>
-                {(content.faq?.items || []).map(
-                  (
-                    item: { question: string; answer: string; link?: { label: string; url: string } },
-                    idx: number,
-                  ) => (
-                    <FaqRow key={item.question} {...(idx === 0 ? { open: true } : {})}>
-                      <FaqSummary>
-                        <span>{item.question}</span>
-                        <Plus size={20} aria-hidden />
-                      </FaqSummary>
-                      <FaqBody>
-                        {item.answer}
-                        {item.link && (
-                          <>
-                            {" "}
-                            <a href={item.link.url} style={{ textDecoration: "underline" }}>
-                              {item.link.label}
-                            </a>
-                          </>
-                        )}
-                      </FaqBody>
-                    </FaqRow>
-                  ),
-                )}
-              </FaqList>
-            </FaqBlock>
+            <Head eyebrow={content.guides.eyebrow} title={content.guides.title} lead={content.guides.lead} id="guides-title" />
+            <GuideGrid>
+              {(content.guides.items as { title: string; text: string; url: string }[]).map((guide) => (
+                <GuideCard key={guide.url} href={guide.url}>
+                  <GuideTitle>{guide.title}</GuideTitle>
+                  <GuideText>{guide.text}</GuideText>
+                  <GuideMeta>{content.guides.readLabel}</GuideMeta>
+                </GuideCard>
+              ))}
+            </GuideGrid>
+            {content.guides.more && (
+              <p style={{ marginTop: "1.75rem" }}>
+                <TextLink href={content.guides.more.url}>
+                  {content.guides.more.label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </TextLink>
+              </p>
+            )}
           </Container>
-        </FlatSection>
+        </Section>
+      )}
 
-        <FlatSection id="cta">
-          <Container>
-            <ClosingInner>
-              <ClosingTitle>
-                {content.closing?.titleLine1}
-                <ClosingAccent>{content.closing?.titleLine2}</ClosingAccent>
-              </ClosingTitle>
-              <ClosingLead>{content.closing?.subtitle}</ClosingLead>
-              <ClosingActions>
-                <BtnPrimary
-                  href={buildAuthUrl(REGISTER_PATH, { placement: "bottom-cta" })}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {content.closing?.cta || "Start building"}
-                  <ArrowRight size={16} />
-                </BtnPrimary>
-                <BtnSecondary
-                  href={buildAuthUrl(LOGIN_PATH, { placement: "bottom-cta" })}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Sign in
-                </BtnSecondary>
-              </ClosingActions>
-            </ClosingInner>
-          </Container>
-        </FlatSection>
-      </BelowStack>
+      <Section id="faq" aria-labelledby="faq-title">
+        <Container>
+          <FaqLayout>
+            <div>
+              <DisplayTitle id="faq-title">{content.faq?.title}</DisplayTitle>
+              {content.faq?.lead && (
+                <SectionLead style={{ fontSize: "1rem" }}>
+                  {content.faq.lead}{" "}
+                  <a href={`mailto:${content.contactEmail}`} style={{ color: "var(--accent)", textDecoration: "underline" }}>
+                    {content.contactEmail}
+                  </a>
+                </SectionLead>
+              )}
+            </div>
+            <FaqList>
+              {(content.faq?.items || []).map(
+                (item: { question: string; answer: string; link?: LinkContent }) => (
+                  <FaqRow key={item.question}>
+                    <FaqSummary>
+                      <span>{item.question}</span>
+                      <Plus size={20} aria-hidden="true" />
+                    </FaqSummary>
+                    <FaqBody>
+                      {item.answer}
+                      {item.link && (
+                        <>
+                          {" "}
+                          <a href={item.link.url}>{item.link.label}</a>
+                        </>
+                      )}
+                    </FaqBody>
+                  </FaqRow>
+                ),
+              )}
+            </FaqList>
+          </FaqLayout>
+        </Container>
+      </Section>
+
+      <Closing aria-labelledby="closing-title">
+        <Container>
+          <ClosingInner>
+            <DisplayTitle id="closing-title">{content.closing?.title}</DisplayTitle>
+            <SectionLead>{content.closing?.subtitle}</SectionLead>
+            <ClosingActions>
+              <BtnPrimary href={buildAuthUrl(REGISTER_PATH, { placement: "bottom-cta" })}>
+                {content.closing?.cta}
+                <ArrowRight size={17} aria-hidden="true" />
+              </BtnPrimary>
+              <BtnSecondary href={`mailto:${content.contactEmail}`}>{content.closing?.contactLabel}</BtnSecondary>
+            </ClosingActions>
+          </ClosingInner>
+        </Container>
+      </Closing>
     </Page>
   );
 };
