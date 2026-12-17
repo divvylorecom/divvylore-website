@@ -60,24 +60,82 @@
       "bar": "Sample site · Harbour Café",
       "alt": "The Divvylore chat open on a sample café website, booking a table for Saturday and answering about gluten-free cake.",
       "caption": "The chat on a sample café website. Every screen on this page is from the product, with sample data."
-    }
+    },
+    "highlight": "knows when to call you",
+    "demo": {
+      "kind": "chat",
+      "title": "Harbour Café",
+      "status": "Replies in seconds",
+      "placeholder": "Ask about the menu or a table…",
+      "personLabel": "Sam · Harbour Café team",
+      "label": "A replay of a sample chat: a visitor asks about gluten-free cake and a table for four, the agent answers and takes their details, and Sam from the café team joins to confirm.",
+      "caption": "A replay of a sample chat on a sample café website.",
+      "lines": [
+        {
+          "from": "visitor",
+          "text": "Do you have gluten-free cake on Saturdays?"
+        },
+        {
+          "from": "agent",
+          "text": "Yes. The lemon polenta cake is gluten-free, and it is on the counter every weekend."
+        },
+        {
+          "from": "visitor",
+          "text": "Lovely. Can we get a table for 4 at 1pm?"
+        },
+        {
+          "from": "agent",
+          "text": "I will pass that to the team to confirm. What name and phone number should they use?"
+        },
+        {
+          "from": "visitor",
+          "text": "Priya, 07700 900123"
+        },
+        {
+          "from": "note",
+          "text": "Request saved · Sam joined the chat"
+        },
+        {
+          "from": "person",
+          "text": "Hi Priya, Saturday at 1pm for 4 is fine. See you then!"
+        }
+      ]
+    },
+    "chips": [
+      {
+        "text": "Answers from your own pages",
+        "icon": "book"
+      },
+      {
+        "text": "Contact details saved",
+        "icon": "inbox"
+      },
+      {
+        "text": "Your team takes over, chat and all",
+        "icon": "person"
+      }
+    ]
   },
   "facts": [
     {
-      "title": "One snippet to install",
+      "value": "6",
+      "title": "Places it answers",
+      "text": "Your website, WhatsApp, Messenger, Instagram, X and Telegram."
+    },
+    {
+      "value": "9",
+      "title": "Ready-made industry chats",
+      "text": "Stores, clinics, restaurants, real estate, software and more."
+    },
+    {
+      "value": "24/7",
+      "title": "Answers day and night",
+      "text": "And hands over to a person during your working hours."
+    },
+    {
+      "value": "1",
+      "title": "Snippet to install",
       "text": "Paste it into any website, whatever it was built with."
-    },
-    {
-      "title": "Answers from your sources",
-      "text": "Your website, documents and written answers, refreshed on a schedule."
-    },
-    {
-      "title": "A person when it matters",
-      "text": "Live chat, transfers and queues that respect working hours."
-    },
-    {
-      "title": "Nothing is lost",
-      "text": "Every conversation kept and searchable by name, email, phone or words."
     }
   ],
   "steps": {
@@ -268,27 +326,33 @@
     "items": [
       {
         "title": "It answers from your sources",
-        "text": "Built-in rules keep agents on topic, answering from what you gave them, and asking before they save anyone's details."
+        "text": "Built-in rules keep agents on topic, answering from what you gave them, and asking before they save anyone's details.",
+        "icon": "book"
       },
       {
         "title": "Approval where it matters",
-        "text": "Put a human approval on any step. The work waits until someone on your team approves or rejects it."
+        "text": "Put a human approval on any step. The work waits until someone on your team approves or rejects it.",
+        "icon": "check"
       },
       {
         "title": "Every step is on record",
-        "text": "Open any run to see when it started, what started it and the exact input and output of every step. Chat workflows list each conversation, so you can see the path it took."
+        "text": "Open any run to see when it started, what started it and the exact input and output of every step. Chat workflows list each conversation, so you can see the path it took.",
+        "icon": "history"
       },
       {
         "title": "Your data stays yours",
-        "text": "Each workspace has its own database. Keys are kept in a key vault, and card payments are handled by Stripe."
+        "text": "Each workspace has its own database. Keys are kept in a key vault, and card payments are handled by Stripe.",
+        "icon": "lock"
       },
       {
         "title": "People see only what they should",
-        "text": "Sign in with Google or Microsoft. Roles decide who can see, change, approve or delete, and the server checks every request."
+        "text": "Sign in with Google or Microsoft. Roles decide who can see, change, approve or delete, and the server checks every request.",
+        "icon": "users"
       },
       {
         "title": "Pick the AI model",
-        "text": "Choose the AI provider and model for each agent, and change it later without rebuilding anything."
+        "text": "Choose the AI provider and model for each agent, and change it later without rebuilding anything.",
+        "icon": "cpu"
       }
     ]
   },
@@ -655,5 +719,17 @@
         ]
       }
     ]
-  }
+  },
+  "marquee": {
+    "label": "Answers on",
+    "items": [
+      "Your website",
+      "WhatsApp",
+      "Messenger",
+      "Instagram",
+      "X",
+      "Telegram"
+    ]
+  },
+  "stickyNote": "Free trial, no card needed."
 }

@@ -16,6 +16,11 @@ export const Styles = createGlobalStyle`
         --font-display: 'PT Serif', Georgia, 'Times New Roman', serif;
         --display-weight: 700;
         --display-tracking: -0.015em;
+        --stage: #130c22;
+        --stage-2: #1d1033;
+        --glow-1: rgba(124, 58, 237, 0.55);
+        --glow-2: rgba(214, 58, 74, 0.34);
+        --accent-bright: #c9a8ff;
 
         /* Shared */
         --bg-page: #fbfaf7;
@@ -104,6 +109,16 @@ export const Styles = createGlobalStyle`
     ::selection {
         background: var(--accent-line);
         color: var(--ink);
+    }
+
+    /* Sections fade in as they scroll into view (see useRevealOnScroll). */
+    .reveal-ready [data-reveal] {
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-ready [data-reveal]:not([data-shown]) {
+        opacity: 0;
+        transform: translateY(28px);
     }
 
     @media (prefers-reduced-motion: reduce) {
