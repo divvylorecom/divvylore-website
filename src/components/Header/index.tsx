@@ -25,50 +25,48 @@ const Header = () => {
 
   return (
     <HeaderShell>
-      <div style={{ position: "relative", width: "min(1120px, 100%)" }}>
-        <HeaderInner>
-          <Brand href="/" aria-label={`${siteContent.brand.name} home`}>
-            <BrandMark src="/img/svg/logo.svg" alt="" width={32} height={32} />
-            <BrandWord>{siteContent.brand.name}</BrandWord>
-          </Brand>
+      <HeaderInner>
+        <Brand href="/" aria-label={`${siteContent.brand.name} home`}>
+          <BrandMark src="/img/svg/logo.svg" alt="" width={28} height={28} />
+          <BrandWord>{siteContent.brand.name}</BrandWord>
+        </Brand>
 
-          <Nav>
-            {siteContent.navigation.map((item) => (
-              <NavLink key={item.label} href={item.href}>
-                {item.label}
-              </NavLink>
-            ))}
-          </Nav>
-
-          <Spacer />
-
-          <Actions>
-            <GhostLink href={loginUrl}>Sign in</GhostLink>
-            <PrimaryCta href={registerUrl}>Get Started</PrimaryCta>
-            <MobileToggle
-              type="button"
-              aria-label="Toggle menu"
-              aria-expanded={open}
-              onClick={() => setOpen((prev) => !prev)}
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-              </svg>
-            </MobileToggle>
-          </Actions>
-        </HeaderInner>
-
-        <MobilePanel open={open}>
+        <Nav aria-label="Main">
           {siteContent.navigation.map((item) => (
-            <NavLink key={`m-${item.label}`} href={item.href} onClick={() => setOpen(false)}>
+            <NavLink key={item.label} href={item.href}>
               {item.label}
             </NavLink>
           ))}
-          <NavLink href={loginUrl} onClick={() => setOpen(false)}>
-            Sign in
+        </Nav>
+
+        <Spacer />
+
+        <Actions>
+          <GhostLink href={loginUrl}>Sign in</GhostLink>
+          <PrimaryCta href={registerUrl}>{siteContent.header.cta}</PrimaryCta>
+          <MobileToggle
+            type="button"
+            aria-label="Menu"
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </MobileToggle>
+        </Actions>
+      </HeaderInner>
+
+      <MobilePanel open={open}>
+        {siteContent.navigation.map((item) => (
+          <NavLink key={`m-${item.label}`} href={item.href} onClick={() => setOpen(false)}>
+            {item.label}
           </NavLink>
-        </MobilePanel>
-      </div>
+        ))}
+        <NavLink href={loginUrl} onClick={() => setOpen(false)}>
+          Sign in
+        </NavLink>
+      </MobilePanel>
     </HeaderShell>
   );
 };

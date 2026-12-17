@@ -15,12 +15,17 @@ import {
   FooterLegalLinks,
 } from "./styles";
 
+type FooterLinkItem = { label: string; url: string };
+
 const Footer = () => {
   const source = typeof window !== "undefined" ? window.location.hostname : siteContent.brand.domain;
   const query = new URLSearchParams({ source, product: siteContent.product, placement: "footer" }).toString();
   const registerUrl = `${siteContent.appUrls.register}?${query}`;
   const loginUrl = `${siteContent.appUrls.login}?${query}`;
-  const crossLink = siteContent.footer.crossLink;
+  const { crossLink, columns } = siteContent.footer as {
+    crossLink?: { text: string; label: string; url: string };
+    columns: { title: string; links: FooterLinkItem[] }[];
+  };
   const privacyUrl = siteContent.legalUrls.privacyPolicy;
   const termsUrl = siteContent.legalUrls.termsAndConditions;
   const refundUrl = siteContent.legalUrls.refundPolicy;
@@ -30,10 +35,13 @@ const Footer = () => {
       <FooterInner>
         <FooterBrandBlock>
           <FooterBrandRow href="/" aria-label={`${siteContent.brand.name} home`}>
-            <FooterMark src="/img/svg/logo.svg" alt="" width={30} height={30} />
+            <FooterMark src="/img/svg/logo.svg" alt="" width={26} height={26} />
             <FooterBrandName>{siteContent.brand.name}</FooterBrandName>
           </FooterBrandRow>
           <FooterTag>{siteContent.brand.tagline}</FooterTag>
+          <FooterTag>
+            <FooterLink href={`mailto:${siteContent.contactEmail}`}>{siteContent.contactEmail}</FooterLink>
+          </FooterTag>
           {crossLink && (
             <FooterTag>
               {crossLink.text}{" "}
@@ -45,28 +53,21 @@ const Footer = () => {
         </FooterBrandBlock>
 
         <FooterCols>
+          {columns.map((column) => (
+            <FooterCol key={column.title}>
+              <FooterColTitle>{column.title}</FooterColTitle>
+              {column.links.map((link) => (
+                <FooterLink key={link.label} href={link.url}>
+                  {link.label}
+                </FooterLink>
+              ))}
+            </FooterCol>
+          ))}
           <FooterCol>
-            <FooterColTitle>Product</FooterColTitle>
-            <FooterLink href="#product">Product</FooterLink>
-            <FooterLink href="#use-cases">Use cases</FooterLink>
-            <FooterLink href="#how-it-works">How it works</FooterLink>
-            <FooterLink href="#pricing">Pricing</FooterLink>
-          </FooterCol>
-
-          <FooterCol>
-            <FooterColTitle>Resources</FooterColTitle>
-            <FooterLink href="#faq">FAQ</FooterLink>
-            <FooterLink href={siteContent.appUrls.base}>Customer portal</FooterLink>
-            <FooterLink href={registerUrl}>Create account</FooterLink>
+            <FooterColTitle>Account</FooterColTitle>
+            <FooterLink href={registerUrl}>Start free trial</FooterLink>
             <FooterLink href={loginUrl}>Sign in</FooterLink>
             <FooterLink href={`mailto:${siteContent.contactEmail}`}>Contact</FooterLink>
-          </FooterCol>
-
-          <FooterCol>
-            <FooterColTitle>Company</FooterColTitle>
-            <FooterLink href={privacyUrl}>Privacy policy</FooterLink>
-            <FooterLink href={termsUrl}>Terms and conditions</FooterLink>
-            <FooterLink href={refundUrl}>Refund policy</FooterLink>
           </FooterCol>
         </FooterCols>
       </FooterInner>
